@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block title %}Dashboard{% endblock %}
+{% block content %}<div class="page-head"><div><p class="eyebrow">YOUR WORKSPACE</p><h1>Hello, {{ current_user.name }}.</h1><p class="muted">Your recent resume analyses.</p></div><a class="btn" href="{{ url_for('main.analyze') }}">+ New analysis</a></div>
+<section class="panel"><h2>Analysis history</h2>
+{% if analyses %}<div class="table-wrap"><table><thead><tr><th>Resume</th><th>Match score</th><th>Date</th><th></th></tr></thead><tbody>
+{% for item in analyses %}<tr><td>{{ item.filename }}</td><td><strong>{{ "%.1f"|format(item.score) }}%</strong></td><td>{{ item.created_at.strftime("%d %b %Y") }}</td><td><a href="{{ url_for('main.history_detail', analysis_id=item.id) }}">View</a></td></tr>{% endfor %}
+</tbody></table></div>{% else %}<p class="muted">No analyses yet. Start by comparing a resume with a job description.</p>{% endif %}
+</section>{% endblock %}

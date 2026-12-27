@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block title %}ResumeIQ | Home{% endblock %}
+{% block content %}
+<section class="hero">
+  <p class="eyebrow">SMART CAREER TOOL</p><h1>Make your resume<br><span>job-ready.</span></h1>
+  <p class="lead">Compare your resume with a job description, discover matching skills and find areas to improve.</p>
+  <div class="actions"><a class="btn" href="{{ url_for('auth.register') }}">Get started</a><a class="btn secondary" href="{{ url_for('auth.login') }}">Sign in</a></div>
+</section>
+{% endblock %}

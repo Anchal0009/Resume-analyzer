@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block title %}Analyze resume{% endblock %}
+{% block content %}<section class="form-card wide"><p class="eyebrow">RESUME MATCH</p><h1>Analyze your resume</h1><p class="muted">Upload a PDF, DOCX or TXT resume and paste the target job description.</p>
+<form method="post" enctype="multipart/form-data">
+<label>Resume file<div class="dropzone"><input id="resume" type="file" name="resume" accept=".pdf,.docx,.txt" required><small id="file-name">PDF, DOCX or TXT · max 5 MB</small></div></label>
+<label>Job description<textarea name="job_description" rows="9" minlength="30" placeholder="Paste the complete job description here..." required></textarea></label>
+<button class="btn full">Analyze resume</button></form>
+<p class="small muted">Your resume file is processed in memory and is not saved. Analysis text and results are stored in your account history.</p></section>{% endblock %}
