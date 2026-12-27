@@ -9,10 +9,12 @@
 <header class="topbar">
   <a class="brand" href="{{ url_for('main.home') }}">Resume<span>IQ</span></a>
   <nav>
+    <button type="button" id="theme" class="nav-button" aria-label="Toggle theme">◐</button>
     {% if current_user.is_authenticated %}
       <a href="{{ url_for('main.dashboard') }}">Dashboard</a>
       <a href="{{ url_for('main.analyze') }}">Analyze</a>
-      <form method="post" action="{{ url_for('auth.logout') }}" class="inline"><button class="nav-button">Logout</button></form>
+      {% if current_user.role == "admin" %}<a href="{{ url_for('main.admin_dashboard') }}">Admin</a>{% endif %}
+      <form method="post" action="{{ url_for('auth.logout') }}" class="inline"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="nav-button">Logout</button></form>
     {% else %}
       <a href="{{ url_for('auth.login') }}">Login</a><a href="{{ url_for('auth.register') }}">Register</a>
     {% endif %}

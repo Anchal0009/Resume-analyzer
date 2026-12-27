@@ -1,44 +1,10 @@
-# AI Resume Analyzer
+# ResumeIQ
+Resume vs job description analyzer (Flask): skill match, keyword coverage, ATS checklist, history, PDF report.
 
-An AI-powered web application built using Python and Flask to analyze resumes and provide useful insights.
+## Run locally
+    pip install -r requirements.txt
+    python run.py
 
-## Features
-- User Registration and Login
-- Resume Upload
-- Resume Parsing
-- Resume Analysis
-- Skills Extraction
-- Resume Improvement Suggestions
-
-## Technologies Used
-- Python
-- Flask
-- HTML
-- CSS
-- JavaScript
-- SQL
-
-## Project Structure
-- app/ - Application source code
-- requirements.txt - Python dependencies
-- run.py - Application entry point
-
-## Installation
-
-1. Clone the repository.
-2. Install dependencies:
-
-```bash
-pip install -r requirements.txt
-```
-
-3. Run the application:
-
-```bash
-python run.py
-```
-
-## Author
-Anchal Kashyap
-
-GitHub: https://github.com/Anchal0009
+## Deploy
+Render > New > Blueprint > select this repo, then set DATABASE_URL (Postgres) and ADMIN_EMAIL.
+Register the admin email yourself first: emails are not verified.

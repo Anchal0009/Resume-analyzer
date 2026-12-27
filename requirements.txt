@@ -1,8 +1,11 @@
-Flask>=3.0
-Flask-SQLAlchemy>=3.1
-Flask-Login>=0.6
-Werkzeug>=3.0
-PyPDF2>=3.0
+Flask>=3.0,<4
+Flask-SQLAlchemy>=3.1,<4
+Flask-Login>=0.6.3,<0.7
+Werkzeug>=3.0,<4
+pypdf>=4
 python-docx>=1.1
 scikit-learn>=1.4
 python-dotenv>=1.0
+reportlab>=4.0
+gunicorn>=22
+psycopg[binary]>=3.2

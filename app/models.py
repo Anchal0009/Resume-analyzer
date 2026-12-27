@@ -8,6 +8,7 @@ class User(UserMixin, db.Model):
     name = db.Column(db.String(100), nullable=False)
     email = db.Column(db.String(160), unique=True, nullable=False, index=True)
     password_hash = db.Column(db.String(255), nullable=False)
+    role = db.Column(db.String(20), nullable=False, default="user")
     analyses = db.relationship("Analysis", backref="user", lazy=True, cascade="all, delete-orphan")
 
     def set_password(self, password):
@@ -24,4 +25,5 @@ class Analysis(db.Model):
     score = db.Column(db.Float, nullable=False)
     matched_skills = db.Column(db.Text, nullable=False, default="")
     missing_skills = db.Column(db.Text, nullable=False, default="")
+    details = db.Column(db.Text)
     created_at = db.Column(db.DateTime, default=lambda: datetime.now(timezone.utc), nullable=False)
